@@ -137,6 +137,7 @@ def scarica_tornei():
 
     print("Chiamata API unica (fetchrows=500)...")
     r = requests.post(API_URL, json=payload, timeout=20)
+    print("BODY:", r.text)
     r.raise_for_status()
     data = r.json()
     competizioni = data.get("competizioni", [])
