@@ -275,6 +275,21 @@ def main():
             print(f" CICLO COMPLETATO — Tornei ricevuti: {len(tornei)} — Validati: {len(validi)} ")
             print("="*60 + "\n")
 
+        except Exception as e:
+            print(f"Errore generale: {e}")
+
+            # --- LOGICA "2 ERRORI NELLO STESSO MINUTO" ---
+            ora = datetime.now()
+            errori_recenti.append(ora)
+
+            # Mantieni solo errori negli ultimi 60 secondi
+            errori_recenti = [t for t in errori_recenti if ora - t <= timedelta(seconds=60)]
+
+            if len(errori_recenti) >= 2:
+                invia_telegram(f"⚠️ Errore nel monitor FITP (2 errori nello stesso minuto):\n{e}")
+            else:
+                print("Errore silenziato (solo 1 errore nel minuto).")
+
         print(f"Attendo {INTERVALLO} secondi...")
         time.sleep(INTERVALLO)
 
