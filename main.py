@@ -275,7 +275,6 @@ def main():
             print(f" CICLO COMPLETATO — Tornei ricevuti: {len(tornei)} — Validati: {len(validi)} ")
             print("="*60 + "\n")
 
-       
         print(f"Attendo {INTERVALLO} secondi...")
         time.sleep(INTERVALLO)
 
